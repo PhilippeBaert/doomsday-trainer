@@ -45,6 +45,10 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           context: .
-          push: true
+          # Publish one plain Docker-format image. The default (an OCI index with
+          # provenance attached) makes Unraid's update check report "not available".
+          provenance: false
+          sbom: false
+          outputs: type=image,push=true,oci-mediatypes=false
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
