@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 /** A year field that applies its value on Enter or when you leave it, not on every keystroke. */
 export function YearField(props: {
@@ -10,7 +10,12 @@ export function YearField(props: {
 }) {
   const { label, value, min, max, onCommit } = props
   const [draft, setDraft] = useState(String(value))
-  useEffect(() => setDraft(String(value)), [value])
+  // When the value changes from outside (the other field dragged it along), show the new one.
+  const [shown, setShown] = useState(value)
+  if (shown !== value) {
+    setShown(value)
+    setDraft(String(value))
+  }
 
   const commit = () => {
     const year = Math.round(Number(draft))

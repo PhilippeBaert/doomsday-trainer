@@ -1,9 +1,9 @@
-import type { TrainingModule } from '../types'
-import { Keypad } from '../../shared/Keypad'
-import { ScoreBar } from '../../shared/ScoreBar'
-import { YearField } from '../../shared/YearField'
-import { useDigitQuiz } from '../../shared/useDigitQuiz'
-import { usePersistentState } from '../../shared/usePersistentState'
+import type { TrainingModule } from '../../types'
+import { Keypad } from '../../components/Keypad'
+import { ScoreBar } from '../../components/ScoreBar'
+import { YearField } from '../../components/YearField'
+import { useDigitQuiz } from '../../hooks/useDigitQuiz'
+import { usePersistentState } from '../../hooks/usePersistentState'
 import { DAYS } from '../weekday-numbers/logic'
 import {
   MAX_YEAR,
@@ -103,8 +103,20 @@ function FullDate() {
       <fieldset className="settings">
         <legend>Settings</legend>
         <div className="steppers">
-          <YearField label="From" value={settings.from} min={MIN_YEAR} max={MAX_YEAR} onCommit={setFrom} />
-          <YearField label="To" value={settings.to} min={MIN_YEAR} max={MAX_YEAR} onCommit={setTo} />
+          <YearField
+            label="From"
+            value={settings.from}
+            min={MIN_YEAR}
+            max={MAX_YEAR}
+            onCommit={setFrom}
+          />
+          <YearField
+            label="To"
+            value={settings.to}
+            min={MIN_YEAR}
+            max={MAX_YEAR}
+            onCommit={setTo}
+          />
         </div>
       </fieldset>
     </div>

@@ -24,7 +24,12 @@ describe('doomsdays per month', () => {
   })
 
   it('agrees with the real calendar: every doomsday in a year is the same weekday', () => {
-    for (const [year, leap] of [[2023, false], [2024, true], [1900, false], [2000, true]] as const) {
+    for (const [year, leap] of [
+      [2023, false],
+      [2024, true],
+      [1900, false],
+      [2000, true],
+    ] as const) {
       const weekdays = new Set<number>()
       MONTHS.forEach((month, m) => {
         // Day 0 of a month is the last day of the one before, which Date handles as written.

@@ -8,7 +8,12 @@ export interface MonthDoomsdays {
 }
 
 export const MONTHS: MonthDoomsdays[] = [
-  { name: 'January', main: [3], leapMain: [4], remember: '3rd in 3 years out of 4, 4th in the 4th (leap) year' },
+  {
+    name: 'January',
+    main: [3],
+    leapMain: [4],
+    remember: '3rd in 3 years out of 4, 4th in the 4th (leap) year',
+  },
   { name: 'February', main: [28], leapMain: [29], remember: 'Last day of February' },
   { name: 'March', main: [0, 14], remember: '"March 0" = last day of Feb · 14/03 = Pi Day' },
   { name: 'April', main: [4, 11], remember: '04/04 double date · 11/04 = day after my birthday' },

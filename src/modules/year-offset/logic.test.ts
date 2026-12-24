@@ -30,7 +30,14 @@ describe('year offset', () => {
 
   it('shows the working for 67 as in the info panel', () => {
     expect(zeroYearWorking(67)).toEqual({ zeroYear: 56, past: 11, leaps: 2, sum: 13, offset: 6 })
-    expect(twelvesWorking(67)).toEqual({ block: 60, blockOffset: 5, left: 7, leaps: 1, sum: 13, offset: 6 })
+    expect(twelvesWorking(67)).toEqual({
+      block: 60,
+      blockOffset: 5,
+      left: 7,
+      leaps: 1,
+      sum: 13,
+      offset: 6,
+    })
     expect(twelvesWorking(96).blockOffset).toBe(1)
   })
 

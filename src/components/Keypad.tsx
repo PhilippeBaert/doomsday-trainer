@@ -1,4 +1,4 @@
-import { blurOnPointer } from './blurOnPointer'
+import { blurOnPointer } from '../utils/blurOnPointer'
 
 const DIGITS = [0, 1, 2, 3, 4, 5, 6]
 

@@ -1,23 +1,39 @@
 {
-  "name": "doomsday-rule-trainer",
+  "name": "doomsday-trainer",
   "private": true,
   "version": "0.1.0",
+  "description": "Practise the Doomsday rule: work out the day of the week of any date in your head",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PhilippeBaert/doomsday-trainer.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
-    "typescript": "^7.1.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "6.0",
+    "typescript-eslint": "^8.77.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
   }

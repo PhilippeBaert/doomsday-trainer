@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { TrainingModule } from '../types'
-import { ScoreBar, type Stat } from '../../shared/ScoreBar'
-import { blurOnPointer } from '../../shared/blurOnPointer'
-import { usePersistentState } from '../../shared/usePersistentState'
-import { useStopwatch } from '../../shared/useStopwatch'
+import { useEffect, useState } from 'react'
+import type { TrainingModule } from '../../types'
+import { ScoreBar, type Stat } from '../../components/ScoreBar'
+import { blurOnPointer } from '../../utils/blurOnPointer'
+import { useLatest } from '../../hooks/useLatest'
+import { usePersistentState } from '../../hooks/usePersistentState'
+import { useStopwatch } from '../../hooks/useStopwatch'
 import {
   DAYS,
   answerText,
@@ -55,19 +56,19 @@ function WeekdayNumbers() {
   const typingOn = typingAvailable && settings.typing
   const typed = typingOn && question?.kind === 'day-to-num'
 
-  const deal = useCallback(() => {
+  const deal = () => {
     setGiven(null)
-    setQuestion((prev) => nextQuestion(settings.direction, prev))
+    setQuestion(nextQuestion(settings.direction, question))
     setPhase('asking')
-  }, [settings.direction])
+  }
 
-  const reset = useCallback(() => {
+  const reset = () => {
     stopwatch.reset()
     setStats(NO_STATS)
     setQuestion(null)
     setGiven(null)
     setPhase('idle')
-  }, [stopwatch.reset])
+  }
 
   const complete = (wasCorrect?: boolean) => {
     const doneAtMs = stopwatch.read()
@@ -114,8 +115,7 @@ function WeekdayNumbers() {
   }
 
   // The listener is attached once; it reaches the current handlers through this ref.
-  const handlers = useRef({ advance, submit })
-  handlers.current = { advance, submit }
+  const handlers = useLatest({ advance, submit })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -131,7 +131,7 @@ function WeekdayNumbers() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [handlers])
 
   const change = (patch: Partial<Settings>) => {
     setSettings((s) => ({ ...s, ...patch }))
@@ -165,12 +165,7 @@ function WeekdayNumbers() {
     <div className="trainer">
       <ScoreBar stats={scoreStats} elapsedMs={stopwatch.elapsedMs} onReset={reset} />
 
-      <button
-        type="button"
-        className={`card ${phase}`}
-        onClick={advance}
-        aria-live="polite"
-      >
+      <button type="button" className={`card ${phase}`} onClick={advance} aria-live="polite">
         {flash > 0 && <span key={flash} className="flash" />}
         {question ? (
           <>

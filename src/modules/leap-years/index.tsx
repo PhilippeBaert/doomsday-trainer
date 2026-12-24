@@ -1,9 +1,9 @@
-import type { TrainingModule } from '../types'
-import { ScoreBar } from '../../shared/ScoreBar'
-import { YearField } from '../../shared/YearField'
-import { blurOnPointer } from '../../shared/blurOnPointer'
-import { useDigitQuiz } from '../../shared/useDigitQuiz'
-import { usePersistentState } from '../../shared/usePersistentState'
+import type { TrainingModule } from '../../types'
+import { ScoreBar } from '../../components/ScoreBar'
+import { YearField } from '../../components/YearField'
+import { blurOnPointer } from '../../utils/blurOnPointer'
+import { useDigitQuiz } from '../../hooks/useDigitQuiz'
+import { usePersistentState } from '../../hooks/usePersistentState'
 import { MAX_YEAR, MIN_YEAR, isLeapYear, leapReason, nextLeapQuestion } from './logic'
 
 const DEFAULT_SETTINGS = { from: 1700, to: 2099 }
@@ -88,8 +88,20 @@ function LeapYears() {
       <fieldset className="settings">
         <legend>Settings</legend>
         <div className="steppers">
-          <YearField label="From" value={settings.from} min={MIN_YEAR} max={MAX_YEAR} onCommit={setFrom} />
-          <YearField label="To" value={settings.to} min={MIN_YEAR} max={MAX_YEAR} onCommit={setTo} />
+          <YearField
+            label="From"
+            value={settings.from}
+            min={MIN_YEAR}
+            max={MAX_YEAR}
+            onCommit={setFrom}
+          />
+          <YearField
+            label="To"
+            value={settings.to}
+            min={MIN_YEAR}
+            max={MAX_YEAR}
+            onCommit={setTo}
+          />
         </div>
       </fieldset>
     </div>

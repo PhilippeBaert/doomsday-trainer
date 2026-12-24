@@ -16,7 +16,11 @@ export interface DateQuestion {
 }
 
 /** A random date between 1 January of `from` and 31 December of `to`. */
-export function nextDate(from: number, to: number, random: () => number = Math.random): DateQuestion {
+export function nextDate(
+  from: number,
+  to: number,
+  random: () => number = Math.random,
+): DateQuestion {
   const year = from + Math.floor(random() * (to - from + 1))
   const dayOfYear = Math.floor(random() * (isLeapYear(year) ? 366 : 365))
   const date = new Date(Date.UTC(year, 0, 1 + dayOfYear))
@@ -39,10 +43,16 @@ export function solve(q: DateQuestion) {
   // Doomsday dates to count from; "March 0" (the last day of February) is one of the memorised ones.
   const inMonth = [...(q.month === 2 ? [0] : []), ...allDoomsdays(q.month, leap)]
   // The one closest to the asked day: at most 6 days away, at the very start or end of a month.
-  const nearest = inMonth.reduce((best, d) => (Math.abs(d - q.day) < Math.abs(best - q.day) ? d : best))
+  const nearest = inMonth.reduce((best, d) =>
+    Math.abs(d - q.day) < Math.abs(best - q.day) ? d : best,
+  )
   // The memorised date for the month to start from (skipping "March 0").
-  const memorised = ((leap && MONTHS[q.month].leapMain) || MONTHS[q.month].main).filter((d) => d > 0)
-  const known = memorised.reduce((best, d) => (Math.abs(d - nearest) < Math.abs(best - nearest) ? d : best))
+  const memorised = ((leap && MONTHS[q.month].leapMain) || MONTHS[q.month].main).filter(
+    (d) => d > 0,
+  )
+  const known = memorised.reduce((best, d) =>
+    Math.abs(d - nearest) < Math.abs(best - nearest) ? d : best,
+  )
   const shift = q.day - nearest
 
   return {
@@ -88,7 +98,8 @@ export function explain(q: DateQuestion): Explanation {
     const signed = (n: number) => `${n > 0 ? '+' : '−'}${Math.abs(n)}`
     let days = `${signed(s.shift)} day${Math.abs(s.shift) === 1 ? '' : 's'}`
     // Counting 4 or more days one way is easier as 3 or fewer the other way.
-    if (Math.abs(s.shift) > 3) days += ` (same as ${signed(s.shift > 0 ? s.shift - 7 : s.shift + 7)})`
+    if (Math.abs(s.shift) > 3)
+      days += ` (same as ${signed(s.shift > 0 ? s.shift - 7 : s.shift + 7)})`
     date += ` → ${doomsdayName}, ${days} → ${q.day}/${m} is ${DAYS[s.weekday].name} (${s.weekday})`
   }
 

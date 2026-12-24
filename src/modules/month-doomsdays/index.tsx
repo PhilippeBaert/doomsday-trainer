@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
-import type { TrainingModule } from '../types'
-import { ScoreBar } from '../../shared/ScoreBar'
-import { blurOnPointer } from '../../shared/blurOnPointer'
-import { usePersistentState } from '../../shared/usePersistentState'
-import { useStopwatch } from '../../shared/useStopwatch'
+import { useEffect, useState } from 'react'
+import type { TrainingModule } from '../../types'
+import { ScoreBar } from '../../components/ScoreBar'
+import { blurOnPointer } from '../../utils/blurOnPointer'
+import { useLatest } from '../../hooks/useLatest'
+import { usePersistentState } from '../../hooks/usePersistentState'
+import { useStopwatch } from '../../hooks/useStopwatch'
 import { MONTHS, allDoomsdays, nextMonth } from './logic'
 
 const DEFAULT_SETTINGS = { showRemember: true, showAll: true }
@@ -21,7 +22,7 @@ function MonthDoomsdaysTrainer() {
   const stopwatch = useStopwatch()
 
   const deal = () => {
-    setMonthIndex((prev) => nextMonth(prev))
+    setMonthIndex(nextMonth(monthIndex))
     setPhase('asking')
   }
 
@@ -50,8 +51,7 @@ function MonthDoomsdaysTrainer() {
   }
 
   // The listener is attached once; it reaches the current handler through this ref.
-  const advanceRef = useRef(advance)
-  advanceRef.current = advance
+  const advanceRef = useLatest(advance)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -64,7 +64,7 @@ function MonthDoomsdaysTrainer() {
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [advanceRef])
 
   const month = monthIndex === null ? null : MONTHS[monthIndex]
   let hint: string

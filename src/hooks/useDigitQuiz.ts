@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Stat } from './ScoreBar'
+import { useEffect, useState } from 'react'
+import type { Stat } from '../components/ScoreBar'
+import { useLatest } from './useLatest'
 import { useStopwatch } from './useStopwatch'
 
 /** idle: waiting to start · asking: question shown · wrong: the answer was wrong, correction shown */
@@ -29,22 +30,19 @@ export function useDigitQuiz<Q>({ next, answerOf, keys = DIGIT_KEYS }: Options<Q
   const [stats, setStats] = useState(NO_STATS)
   const [flash, setFlash] = useState(0)
   const stopwatch = useStopwatch()
-  const nextRef = useRef(next)
-  nextRef.current = next
-
-  const deal = useCallback(() => {
+  const deal = () => {
     setGiven(null)
-    setQuestion((prev) => nextRef.current(prev))
+    setQuestion(next(question))
     setPhase('asking')
-  }, [])
+  }
 
-  const reset = useCallback(() => {
+  const reset = () => {
     stopwatch.reset()
     setStats(NO_STATS)
     setQuestion(null)
     setGiven(null)
     setPhase('idle')
-  }, [stopwatch.reset])
+  }
 
   /** Space / Enter / tap on the card: start, or move on from a correction. */
   const advance = () => {
@@ -74,8 +72,7 @@ export function useDigitQuiz<Q>({ next, answerOf, keys = DIGIT_KEYS }: Options<Q
   }
 
   // The listener is attached once; it reaches the current handlers through this ref.
-  const handlers = useRef({ advance, submit, keys })
-  handlers.current = { advance, submit, keys }
+  const handlers = useLatest({ advance, submit, keys })
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -94,7 +91,7 @@ export function useDigitQuiz<Q>({ next, answerOf, keys = DIGIT_KEYS }: Options<Q
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [handlers])
 
   const scoreStats: Stat[] = [
     { label: 'Correct', value: `${stats.correct} / ${stats.graded}` },

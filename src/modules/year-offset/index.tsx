@@ -1,10 +1,10 @@
 import { useState } from 'react'
-import type { TrainingModule } from '../types'
-import { Keypad } from '../../shared/Keypad'
-import { ScoreBar } from '../../shared/ScoreBar'
-import { blurOnPointer } from '../../shared/blurOnPointer'
-import { useDigitQuiz } from '../../shared/useDigitQuiz'
-import { usePersistentState } from '../../shared/usePersistentState'
+import type { TrainingModule } from '../../types'
+import { Keypad } from '../../components/Keypad'
+import { ScoreBar } from '../../components/ScoreBar'
+import { blurOnPointer } from '../../utils/blurOnPointer'
+import { useDigitQuiz } from '../../hooks/useDigitQuiz'
+import { usePersistentState } from '../../hooks/usePersistentState'
 import { formatMethodA, formatMethodB, nextYear, twoDigits, yearOffset } from './logic'
 
 const TWELVES = [0, 12, 24, 36, 48, 60, 72, 84, 96]

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { formatClock } from './useStopwatch'
+import { formatClock } from '../hooks/useStopwatch'
 
 export interface Stat {
   label: string

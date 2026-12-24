@@ -4,7 +4,13 @@ import { DAYS, answerText, checkAnswer, nextQuestion, promptText, type Question 
 describe('weekday numbers', () => {
   it('maps 0-6 to Sunday-Saturday', () => {
     expect(DAYS.map((d) => d.name)).toEqual([
-      'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+      'Sunday',
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
     ])
   })
 

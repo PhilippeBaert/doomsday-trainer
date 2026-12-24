@@ -1,31 +1,39 @@
 # Doomsday Trainer
 
+[![Test and publish image](https://github.com/PhilippeBaert/doomsday-trainer/actions/workflows/docker.yml/badge.svg)](https://github.com/PhilippeBaert/doomsday-trainer/actions/workflows/docker.yml)
+
+> This project was vibe coded with [Claude Code](https://claude.com/claude-code).
+
 A small web app for learning the [Doomsday rule](https://en.wikipedia.org/wiki/Doomsday_rule), John Conway's method for working out the day of the week of any date in your head.
+
+![A wrong answer in the Full date module, with the four steps of the rule written out](docs/full-date-explained.png)
 
 The rule has several parts that each need to become automatic. The app drills them one at a time, then all together.
 
 ## Modules
 
-| # | Module | What you practise |
-|---|--------|-------------------|
-| 1 | Weekday numbers | Linking each day to its number: 0 = Sunday … 6 = Saturday. Number → day, day → number, or mixed. |
-| 2 | Century anchors | The anchor day of a century (1700 → 0, 1800 → 5, 1900 → 3, 2000 → 2). |
-| 3 | Year offset | The offset for the last two digits of a year, with both calculation methods explained. |
-| 4 | Doomsdays per month | The dates in each month that fall on the year's doomsday, with a mnemonic for each. |
-| 5 | Leap years | Deciding whether a year is a leap year, with extra weight on the century exceptions. |
-| 6 | Full date | The whole rule: a random date, you give the weekday. |
+| #   | Module              | What you practise                                                                                |
+| --- | ------------------- | ------------------------------------------------------------------------------------------------ |
+| 1   | Weekday numbers     | Linking each day to its number: 0 = Sunday … 6 = Saturday. Number → day, day → number, or mixed. |
+| 2   | Century anchors     | The anchor day of a century (1700 → 0, 1800 → 5, 1900 → 3, 2000 → 2).                            |
+| 3   | Year offset         | The offset for the last two digits of a year, with both calculation methods explained.           |
+| 4   | Doomsdays per month | The dates in each month that fall on the year's doomsday, with a mnemonic for each.              |
+| 5   | Leap years          | Deciding whether a year is a leap year, with extra weight on the century exceptions.             |
+| 6   | Full date           | The whole rule: a random date, you give the weekday.                                             |
 
 Every module keeps a score, an average answer time and a stopwatch. A wrong answer shows the correct one and how to get there, and waits until you continue; the stopwatch pauses while you read. Module 6 walks through all four steps of the rule.
+
+![The Doomsdays per month module showing the answer for October](docs/doomsdays-per-month.png)
 
 Settings (year ranges, direction and so on) are remembered in your browser. Scores are not stored and nothing is sent anywhere: the app is static files with no backend.
 
 ## Controls
 
-| Key | Action |
-|-----|--------|
+| Key            | Action                                                  |
+| -------------- | ------------------------------------------------------- |
 | Space or Enter | Start, reveal the answer, continue after a wrong answer |
-| 0 – 6 | Answer with a number |
-| L or Y / N | Leap year / not a leap year (module 5) |
+| 0 – 6          | Answer with a number                                    |
+| L or Y / N     | Leap year / not a leap year (module 5)                  |
 
 Everything also works by tapping, so it is usable on a phone.
 
@@ -37,6 +45,8 @@ Needs Node.js 22 or newer.
 npm install
 npm run dev      # http://localhost:5173
 npm test         # unit tests
+npm run lint     # ESLint
+npm run format   # Prettier
 npm run build    # type-check and build into dist/
 ```
 
@@ -56,7 +66,7 @@ services:
     image: ghcr.io/philippebaert/doomsday-trainer:latest
     container_name: doomsday-trainer
     ports:
-      - "8080:80" # change the left number if 8080 is taken
+      - '8080:80' # change the left number if 8080 is taken
     restart: unless-stopped
 ```
 
@@ -82,15 +92,20 @@ For a date such as 14 July 1789:
 ```
 src/
   App.tsx                 shell and module picker
+  registry.ts             the list of modules, in display order
+  types.ts                the TrainingModule interface
   modules/
-    registry.ts           the list of modules, in display order
-    <module>/logic.ts     pure functions: the maths and the question picker
-    <module>/logic.test.ts
-    <module>/index.tsx    the module's screen
-  shared/                 stopwatch, score bar, keypad, quiz flow
+    <module>/logic.ts       pure functions: the maths and the question picker
+    <module>/logic.test.ts  unit tests
+    <module>/index.tsx      the module's screen
+  components/             score bar, keypad, year field
+  hooks/                  quiz flow, stopwatch, persisted settings
+  utils/                  small helpers
+docker/nginx.conf         web server config for the image
+.github/workflows/        tests, then builds and publishes the image
 ```
 
-To add a module, create a folder under `src/modules/`, export a `TrainingModule` from its `index.tsx`, and add it to the array in `registry.ts`. Modules that ask a question answered by one key can use `useDigitQuiz` from `src/shared/`.
+To add a module, create a folder under `src/modules/`, export a `TrainingModule` from its `index.tsx`, and add it to the array in `src/registry.ts`. Modules that ask a question answered by one key can use `useDigitQuiz` from `src/hooks/`.
 
 The calendar maths in every `logic.ts` is tested against JavaScript's own `Date`.
 

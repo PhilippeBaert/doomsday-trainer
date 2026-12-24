@@ -6,9 +6,16 @@ const real = (year: number, month: number, day: number) =>
 
 describe('full date', () => {
   it('agrees with the real calendar for every day of many years', () => {
-    const years = [1583, 1600, 1700, 1776, 1789, 1800, 1899, 1900, 1988, 2000, 2024, 2026, 2099, 2100, 2400, 2999]
+    const years = [
+      1583, 1600, 1700, 1776, 1789, 1800, 1899, 1900, 1988, 2000, 2024, 2026, 2099, 2100, 2400,
+      2999,
+    ]
     for (const year of years) {
-      for (let d = new Date(Date.UTC(year, 0, 1)); d.getUTCFullYear() === year; d.setUTCDate(d.getUTCDate() + 1)) {
+      for (
+        let d = new Date(Date.UTC(year, 0, 1));
+        d.getUTCFullYear() === year;
+        d.setUTCDate(d.getUTCDate() + 1)
+      ) {
         const q = { year, month: d.getUTCMonth(), day: d.getUTCDate() }
         expect(weekdayOf(q)).toBe(d.getUTCDay())
         const s = solve(q)
@@ -36,7 +43,9 @@ describe('full date', () => {
     expect(july4.methodA).toBe('from 56: 20 + 5 = 25 → 4')
     expect(july4.methodB).toBe('72 gives 6: 6 + 4 + 1 = 11 → 4')
     expect(july4.date).toBe('4/7 is a doomsday → Thursday (4)')
-    expect(explain({ year: 1988, month: 0, day: 1 }).doomsday).toBe('3 + 5 = 8 → 1 = Monday → doomsday 1988')
+    expect(explain({ year: 1988, month: 0, day: 1 }).doomsday).toBe(
+      '3 + 5 = 8 → 1 = Monday → doomsday 1988',
+    )
   })
 
   it('handles leap-year January and dates far from the memorised doomsday', () => {

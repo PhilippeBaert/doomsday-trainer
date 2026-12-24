@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { modules } from './modules/registry'
+import { modules } from './registry'
 
 const STORAGE_KEY = 'active-module'
 
