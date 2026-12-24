@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { TrainingModule } from '../../types'
+import { InfoButton, InfoPanel } from '../../components/Info'
 import { Keypad } from '../../components/Keypad'
 import { ScoreBar } from '../../components/ScoreBar'
 import { blurOnPointer } from '../../utils/blurOnPointer'
@@ -11,7 +12,7 @@ const TWELVES = [0, 12, 24, 36, 48, 60, 72, 84, 96]
 
 function HowTo() {
   return (
-    <section className="info" id="year-offset-info">
+    <>
       <p>
         The offset is what the last two digits of the year add to the century anchor. Whenever a
         result is above 6, take away 7s until it fits.
@@ -53,7 +54,7 @@ function HowTo() {
         Example, 67: 60 gives 5, leftover 7, and 7 ÷ 4 = 1. 5 + 7 + 1 = 13, minus 7 ={' '}
         <strong>6</strong>.
       </p>
-    </section>
+    </>
   )
 }
 
@@ -74,22 +75,17 @@ function YearOffset() {
   return (
     <div className="trainer">
       <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset}>
-        <button
-          type="button"
-          className="info-button"
-          aria-label="How to calculate the year offset"
-          aria-expanded={infoOpen}
-          aria-controls="year-offset-info"
-          onClick={(e) => {
-            blurOnPointer(e)
-            setInfoOpen((open) => !open)
-          }}
-        >
-          i
-        </button>
+        <InfoButton
+          open={infoOpen}
+          onToggle={() => setInfoOpen((open) => !open)}
+          label="How to calculate the year offset"
+          panelId="year-offset-info"
+        />
       </ScoreBar>
 
-      {infoOpen && <HowTo />}
+      <InfoPanel id="year-offset-info" open={infoOpen}>
+        <HowTo />
+      </InfoPanel>
 
       <button type="button" className={`card ${phase}`} onClick={quiz.advance} aria-live="polite">
         {quiz.flash > 0 && <span key={quiz.flash} className="flash" />}

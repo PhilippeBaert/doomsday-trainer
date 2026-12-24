@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { TrainingModule } from '../../types'
+import { InfoButton, InfoPanel } from '../../components/Info'
 import { ScoreBar, type Stat } from '../../components/ScoreBar'
 import { blurOnPointer } from '../../utils/blurOnPointer'
 import { useLatest } from '../../hooks/useLatest'
@@ -43,6 +44,42 @@ interface Stats {
 const NO_STATS: Stats = { done: 0, graded: 0, correct: 0, doneAtMs: 0 }
 const DIGITS = [0, 1, 2, 3, 4, 5, 6]
 
+function HowTo() {
+  return (
+    <>
+      <p>
+        Every day of the week gets a number, starting with <strong>0 for Sunday</strong> and ending
+        with 6 for Saturday. The Doomsday rule does all its sums with these numbers, so the link
+        between day and number has to be instant in both directions.
+      </p>
+      <table className="list">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Day</th>
+            <th scope="col">Mnemonic</th>
+          </tr>
+        </thead>
+        <tbody>
+          {DAYS.map((day, n) => (
+            <tr key={day.name}>
+              <td>{n}</td>
+              <td>{day.name}</td>
+              <td>
+                <em>{day.mnemonic}</em>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Whenever a sum goes above 6, take away 7: the week simply starts again, so 8 is the same day
+        as 1 (Monday).
+      </p>
+    </>
+  )
+}
+
 function WeekdayNumbers() {
   const [settings, setSettings] = usePersistentState('weekday-numbers.settings', DEFAULT_SETTINGS)
   const [phase, setPhase] = useState<Phase>('idle')
@@ -50,6 +87,7 @@ function WeekdayNumbers() {
   const [given, setGiven] = useState<number | null>(null)
   const [stats, setStats] = useState<Stats>(NO_STATS)
   const [flash, setFlash] = useState(0)
+  const [infoOpen, setInfoOpen] = useState(false)
   const stopwatch = useStopwatch()
 
   const typingAvailable = settings.direction !== 'num-to-day'
@@ -163,7 +201,18 @@ function WeekdayNumbers() {
 
   return (
     <div className="trainer">
-      <ScoreBar stats={scoreStats} elapsedMs={stopwatch.elapsedMs} onReset={reset} />
+      <ScoreBar stats={scoreStats} elapsedMs={stopwatch.elapsedMs} onReset={reset}>
+        <InfoButton
+          open={infoOpen}
+          onToggle={() => setInfoOpen((open) => !open)}
+          label="How the weekday numbers work"
+          panelId="weekday-numbers-info"
+        />
+      </ScoreBar>
+
+      <InfoPanel id="weekday-numbers-info" open={infoOpen}>
+        <HowTo />
+      </InfoPanel>
 
       <button type="button" className={`card ${phase}`} onClick={advance} aria-live="polite">
         {flash > 0 && <span key={flash} className="flash" />}

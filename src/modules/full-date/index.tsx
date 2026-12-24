@@ -1,4 +1,6 @@
 import type { TrainingModule } from '../../types'
+import { useState } from 'react'
+import { InfoButton, InfoPanel } from '../../components/Info'
 import { Keypad } from '../../components/Keypad'
 import { ScoreBar } from '../../components/ScoreBar'
 import { YearField } from '../../components/YearField'
@@ -50,6 +52,61 @@ function Steps({ question }: { question: DateQuestion }) {
   )
 }
 
+function HowTo() {
+  return (
+    <>
+      <p>
+        In every year a fixed set of easy dates (4/4, 6/6, 8/8, 10/10, 12/12, the last day of
+        February…) all fall on the same weekday: the year&apos;s <strong>doomsday</strong>. Find
+        that weekday, then count from the nearest of those dates to the one you were asked.
+      </p>
+      <p>
+        Days are numbers: 0 = Sunday, 1 = Monday, … 6 = Saturday. Whenever a sum goes above 6, take
+        away 7s.
+      </p>
+
+      <h3>1. Century anchor</h3>
+      <p>
+        Take the century and recall its anchor: 1700 → 0, 1800 → 5, 1900 → 3, 2000 → 2. The pattern
+        repeats every 400 years.
+      </p>
+
+      <h3>2. Year offset</h3>
+      <p>Take the last two digits of the year and turn them into an offset from 0 to 6.</p>
+      <ul>
+        <li>
+          <strong>Method A:</strong> go back to the nearest zero year (00, 28, 56, 84). Offset =
+          years past it + (years past it ÷ 4, rounded down).
+        </li>
+        <li>
+          <strong>Method B:</strong> every full 12 years counts 1 (12 → 1, 24 → 2, … 84 → 7 → 0).
+          Add the leftover years and the leftover ÷ 4, rounded down.
+        </li>
+      </ul>
+
+      <h3>3. Doomsday of the year</h3>
+      <p>
+        Anchor + offset, minus 7 if needed. That is the weekday of every doomsday date this year.
+      </p>
+
+      <h3>4. From the nearest doomsday to your date</h3>
+      <p>
+        Recall the doomsday date of the month (in a leap year January and February use 4/1 and
+        29/2), hop in steps of 7 to get close, and count the remaining days forwards or backwards.
+      </p>
+
+      <h3>Example: 14 July 1789</h3>
+      <ol>
+        <li>Century 1700 → Sunday (0).</li>
+        <li>89 is 5 years past 84, plus 5 ÷ 4 = 1 leap year → offset 6.</li>
+        <li>0 + 6 = 6 → the doomsday of 1789 is a Saturday.</li>
+        <li>11/7 is a doomsday, so a Saturday. 14/7 is 3 days later → Tuesday (2).</li>
+      </ol>
+      <p>Each step has its own module (tabs 1 to 5) if one of them is slowing you down.</p>
+    </>
+  )
+}
+
 function FullDate() {
   const [settings, setSettings] = usePersistentState('full-date.settings', DEFAULT_SETTINGS)
   const quiz = useDigitQuiz<DateQuestion>({
@@ -57,6 +114,7 @@ function FullDate() {
     answerOf: weekdayOf,
   })
   const { phase, question } = quiz
+  const [infoOpen, setInfoOpen] = useState(false)
 
   // Moving one end past the other drags the other end along.
   const setFrom = (from: number) => {
@@ -78,7 +136,18 @@ function FullDate() {
 
   return (
     <div className="trainer">
-      <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset} />
+      <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset}>
+        <InfoButton
+          open={infoOpen}
+          onToggle={() => setInfoOpen((open) => !open)}
+          label="How the Doomsday rule works"
+          panelId="full-date-info"
+        />
+      </ScoreBar>
+
+      <InfoPanel id="full-date-info" open={infoOpen}>
+        <HowTo />
+      </InfoPanel>
 
       <button type="button" className={`card ${phase}`} onClick={quiz.advance} aria-live="polite">
         {quiz.flash > 0 && <span key={quiz.flash} className="flash" />}

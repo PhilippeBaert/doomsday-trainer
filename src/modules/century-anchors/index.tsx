@@ -1,4 +1,6 @@
 import type { TrainingModule } from '../../types'
+import { useState } from 'react'
+import { InfoButton, InfoPanel } from '../../components/Info'
 import { Keypad } from '../../components/Keypad'
 import { ScoreBar } from '../../components/ScoreBar'
 import { blurOnPointer } from '../../utils/blurOnPointer'
@@ -53,6 +55,48 @@ function Stepper(props: {
   )
 }
 
+/** The four anchors in the order they repeat, each with its centuries from 1300 to 2400. */
+const ANCHOR_ROWS = [1700, 1800, 1900, 2000].map((first) => ({
+  anchor: centuryAnchor(first),
+  centuries: [first - 400, first, first + 400],
+}))
+
+function HowTo() {
+  return (
+    <>
+      <p>
+        Each century has an anchor day: the doomsday of its year 00. Everything else in the rule is
+        counted from it. The pattern <strong>Sunday → Friday → Wednesday → Tuesday</strong> repeats
+        every 400 years.
+      </p>
+      <table className="list">
+        <thead>
+          <tr>
+            <th scope="col">Anchor</th>
+            <th scope="col">#</th>
+            <th scope="col">Centuries</th>
+          </tr>
+        </thead>
+        <tbody>
+          {ANCHOR_ROWS.map((row) => (
+            <tr key={row.anchor}>
+              <td>{DAYS[row.anchor].name}</td>
+              <td>{row.anchor}</td>
+              <td>
+                {row.centuries[0]} · <strong>{row.centuries[1]}</strong> · {row.centuries[2]}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Learn the four in bold (0, 5, 3, 2). For any other century, add or subtract 400 years until
+        you land on one of them.
+      </p>
+    </>
+  )
+}
+
 function CenturyAnchors() {
   const [settings, setSettings] = usePersistentState('century-anchors.settings', DEFAULT_SETTINGS)
   const quiz = useDigitQuiz<number>({
@@ -60,6 +104,7 @@ function CenturyAnchors() {
     answerOf: centuryAnchor,
   })
   const { phase, question: century } = quiz
+  const [infoOpen, setInfoOpen] = useState(false)
 
   const change = (patch: Partial<Settings>) => {
     setSettings((s) => ({ ...s, ...patch }))
@@ -74,7 +119,18 @@ function CenturyAnchors() {
 
   return (
     <div className="trainer">
-      <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset} />
+      <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset}>
+        <InfoButton
+          open={infoOpen}
+          onToggle={() => setInfoOpen((open) => !open)}
+          label="How the century anchors work"
+          panelId="century-anchors-info"
+        />
+      </ScoreBar>
+
+      <InfoPanel id="century-anchors-info" open={infoOpen}>
+        <HowTo />
+      </InfoPanel>
 
       <button type="button" className={`card ${phase}`} onClick={quiz.advance} aria-live="polite">
         {quiz.flash > 0 && <span key={quiz.flash} className="flash" />}

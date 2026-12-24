@@ -23,7 +23,7 @@ The rule has several parts that each need to become automatic. The app drills th
 | 5   | Leap years          | Deciding whether a year is a leap year, with extra weight on the century exceptions.             |
 | 6   | Full date           | The whole rule: a random date, you give the weekday.                                             |
 
-Every module keeps a score, an average answer time and a stopwatch. A wrong answer shows the correct one and how to get there, and waits until you continue; the stopwatch pauses while you read. Module 6 walks through all four steps of the rule.
+Every module keeps a score, an average answer time and a stopwatch, and has an **i** button that explains the step it trains, with the reference tables. A wrong answer shows the correct one and how to get there, and waits until you continue; the stopwatch pauses while you read. Module 6 walks through all four steps of the rule.
 
 ![The Doomsdays per month module showing the answer for October](docs/doomsdays-per-month.png)
 

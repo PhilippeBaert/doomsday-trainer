@@ -1,4 +1,6 @@
 import type { TrainingModule } from '../../types'
+import { useState } from 'react'
+import { InfoButton, InfoPanel } from '../../components/Info'
 import { ScoreBar } from '../../components/ScoreBar'
 import { YearField } from '../../components/YearField'
 import { blurOnPointer } from '../../utils/blurOnPointer'
@@ -13,6 +15,48 @@ const LEAP = 1
 const NOT_LEAP = 0
 const KEYS = { l: LEAP, y: LEAP, n: NOT_LEAP }
 
+function HowTo() {
+  return (
+    <>
+      <p>
+        A leap year has a 29 February. In the Doomsday rule it matters for January and February,
+        whose doomsdays move one day later (3 → 4 January, 28 → 29 February).
+      </p>
+      <h3>The rule</h3>
+      <ol>
+        <li>
+          A year divisible by <strong>4</strong> is a leap year…
+        </li>
+        <li>
+          …except century years (ending in 00), which are <strong>not</strong>…
+        </li>
+        <li>
+          …unless the century year is divisible by <strong>400</strong>.
+        </li>
+      </ol>
+      <h3>How to recognise one quickly</h3>
+      <ul>
+        <li>
+          <strong>Odd years</strong> are never leap years.
+        </li>
+        <li>
+          Otherwise look only at the <strong>last two digits</strong>: if they are divisible by 4,
+          it is a leap year. 1996 → 96 = 4 × 24, leap. 2026 → 26, not.
+        </li>
+        <li>
+          A handy check for the last two digits: halve them. If the half is even, the number is
+          divisible by 4 (76 → 38, even → leap. 74 → 37, odd → not).
+        </li>
+        <li>
+          If the year ends in <strong>00</strong>, look at the first two digits instead: 16, 20 and
+          24 are divisible by 4, so 1600, 2000 and 2400 are leap years. 1700, 1800, 1900 and 2100
+          are not.
+        </li>
+      </ul>
+    </>
+  )
+}
+
 function LeapYears() {
   const [settings, setSettings] = usePersistentState('leap-years.settings', DEFAULT_SETTINGS)
   const quiz = useDigitQuiz<number>({
@@ -21,6 +65,7 @@ function LeapYears() {
     keys: KEYS,
   })
   const { phase, question: year } = quiz
+  const [infoOpen, setInfoOpen] = useState(false)
 
   // Moving one end past the other drags the other end along.
   const setFrom = (from: number) => {
@@ -42,7 +87,18 @@ function LeapYears() {
 
   return (
     <div className="trainer">
-      <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset} />
+      <ScoreBar stats={quiz.scoreStats} elapsedMs={quiz.elapsedMs} onReset={quiz.reset}>
+        <InfoButton
+          open={infoOpen}
+          onToggle={() => setInfoOpen((open) => !open)}
+          label="How to recognise a leap year"
+          panelId="leap-years-info"
+        />
+      </ScoreBar>
+
+      <InfoPanel id="leap-years-info" open={infoOpen}>
+        <HowTo />
+      </InfoPanel>
 
       <button type="button" className={`card ${phase}`} onClick={quiz.advance} aria-live="polite">
         {quiz.flash > 0 && <span key={quiz.flash} className="flash" />}

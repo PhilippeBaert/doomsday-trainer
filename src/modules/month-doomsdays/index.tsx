@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { TrainingModule } from '../../types'
+import { InfoButton, InfoPanel } from '../../components/Info'
 import { ScoreBar } from '../../components/ScoreBar'
 import { blurOnPointer } from '../../utils/blurOnPointer'
 import { useLatest } from '../../hooks/useLatest'
@@ -14,11 +15,58 @@ type Phase = 'idle' | 'asking' | 'revealed'
 
 const NO_STATS = { done: 0, doneAtMs: 0 }
 
+function HowTo() {
+  return (
+    <>
+      <p>
+        All these dates fall on the <strong>same weekday</strong> within a given year. That weekday
+        is the year&apos;s doomsday. It changes every year, but the dates always share it.
+      </p>
+      <div className="table-scroll">
+        <table className="list wide">
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Month</th>
+              <th scope="col">Doomsdays</th>
+              <th scope="col">How to remember</th>
+              <th scope="col">All doomsdays</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MONTHS.map((month, m) => (
+              <tr key={month.name}>
+                <td>{m + 1}</td>
+                <td>{month.name}</td>
+                <td>
+                  <strong>{month.main.join(', ')}</strong>
+                  {month.leapMain && (
+                    <>
+                      {' '}
+                      (leap: <strong>{month.leapMain.join(', ')}</strong>)
+                    </>
+                  )}
+                </td>
+                <td>{month.remember}</td>
+                <td>
+                  {allDoomsdays(m).join(', ')}
+                  {month.leapMain && ` (leap: ${allDoomsdays(m, true).join(', ')})`}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
 function MonthDoomsdaysTrainer() {
   const [settings, setSettings] = usePersistentState('month-doomsdays.settings', DEFAULT_SETTINGS)
   const [phase, setPhase] = useState<Phase>('idle')
   const [monthIndex, setMonthIndex] = useState<number | null>(null)
   const [stats, setStats] = useState(NO_STATS)
+  const [infoOpen, setInfoOpen] = useState(false)
   const stopwatch = useStopwatch()
 
   const deal = () => {
@@ -84,7 +132,18 @@ function MonthDoomsdaysTrainer() {
         ]}
         elapsedMs={stopwatch.elapsedMs}
         onReset={reset}
-      />
+      >
+        <InfoButton
+          open={infoOpen}
+          onToggle={() => setInfoOpen((open) => !open)}
+          label="Overview of the doomsdays in every month"
+          panelId="month-doomsdays-info"
+        />
+      </ScoreBar>
+
+      <InfoPanel id="month-doomsdays-info" open={infoOpen}>
+        <HowTo />
+      </InfoPanel>
 
       <button type="button" className={`card ${phase}`} onClick={advance} aria-live="polite">
         {month === null || monthIndex === null ? (

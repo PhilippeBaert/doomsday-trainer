@@ -548,6 +548,33 @@ kbd {
   font-weight: 500;
 }
 
+/* Reference tables with column headings (as opposed to the compact row-heading table). */
+.info table.list th,
+.info table.list td {
+  padding: 0.35rem 1rem 0.35rem 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.info table.list th {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.info table.wide {
+  min-width: 44rem;
+}
+
+.info ol,
+.info ul {
+  margin: 0.5rem 0;
+  padding-left: 1.4rem;
+}
+
+.info li {
+  margin: 0.25rem 0;
+}
+
 /* Desktop: use the extra room for a wider column and a bigger card. */
 @media (min-width: 48rem) {
   /* Fill the window: a wide column, with the card stretching to use the spare height. */
@@ -614,12 +641,12 @@ kbd {
 
 /* Phone: the 9-column info table has to fit without scrolling. */
 @media (max-width: 30rem) {
-  .info table {
+  .info table:not(.list) {
     width: 100%;
     font-size: 0.85rem;
   }
-  .info th,
-  .info td {
+  .info table:not(.list) th,
+  .info table:not(.list) td {
     padding: 0.3rem 0.1rem;
   }
 }
