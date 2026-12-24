@@ -1,0 +1,10 @@
+# Runs the published image. To build from this folder instead:
+#   docker compose up -d --build
+services:
+  doomsday-trainer:
+    image: ghcr.io/philippebaert/doomsday-trainer:latest
+    build: .
+    container_name: doomsday-trainer
+    ports:
+      - "8080:80" # change the left number if 8080 is taken
+    restart: unless-stopped

@@ -1,0 +1,621 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6a66;
+  --border: #dddbd4;
+  --accent: #2f5d8a;
+  --accent-text: #ffffff;
+  --good: #2e8b57;
+  --bad: #c0392b;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17181a;
+    --surface: #222427;
+    --text: #ecebe7;
+    --muted: #9c9b96;
+    --border: #36383c;
+    --accent: #7fb0e0;
+    --accent-text: #10202f;
+    --good: #5cc48a;
+    --bad: #f0776a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+}
+
+header h1 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.5rem 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.tabs button[aria-current='page'] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .stats {
+    gap: 0.8rem;
+  }
+  .reset {
+    padding: 0.5rem 0.7rem;
+  }
+}
+
+.description {
+  color: var(--muted);
+  margin: 1rem 0;
+}
+
+.trainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.scorebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stats {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  flex-wrap: wrap;
+}
+
+.stat dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.reset {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 16rem;
+  padding: 1.5rem 1rem 2.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  user-select: none;
+}
+
+.prompt {
+  font-size: clamp(2.75rem, 13vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.prompt.small {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.answer {
+  font-size: clamp(2.75rem, 13vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.card.wrong {
+  border-color: var(--bad);
+}
+
+.card.wrong .answer,
+.card.wrong .hint {
+  color: var(--bad);
+}
+
+.mnemonic {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.working {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.working b {
+  display: inline-block;
+  width: 1.4rem;
+  color: var(--accent);
+}
+
+.answer .leap {
+  font-size: 0.45em;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.remember {
+  margin-top: 0.4rem;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.all-days {
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.prompt.date {
+  font-size: clamp(1.9rem, 9vw, 3.25rem);
+  text-align: center;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  max-width: 100%;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.step {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.step > b {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  line-height: 1.4rem;
+  text-align: center;
+}
+
+.method {
+  display: block;
+  color: var(--muted);
+}
+
+.method b {
+  display: inline-block;
+  width: 1.2rem;
+  color: var(--accent);
+}
+
+.hint {
+  position: absolute;
+  bottom: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: var(--good);
+  opacity: 0;
+  pointer-events: none;
+  animation: flash 0.35s ease-out;
+}
+
+.card.wrong .flash {
+  display: none;
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.4rem;
+}
+
+.keypad button {
+  padding: 0.9rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.keypad button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.choices button {
+  padding: 1rem 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.choices button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+kbd {
+  margin-left: 0.35rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  font: inherit;
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (hover: none) {
+  kbd {
+    display: none;
+  }
+}
+
+.answer.verdict {
+  font-size: clamp(1.9rem, 9vw, 3.25rem);
+}
+
+.year-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.year-field span {
+  min-width: 2.75rem;
+  color: var(--muted);
+}
+
+.year-field input {
+  width: 6rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.settings legend {
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.segmented button {
+  flex: 1;
+  padding: 0.6rem 0.25rem;
+  border: none;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--border);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.75rem;
+}
+
+.toggle input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--accent);
+}
+
+.steppers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepper-label {
+  min-width: 2.75rem;
+  color: var(--muted);
+}
+
+.stepper button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 3.25rem;
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.scorebar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+.info-button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.info-button[aria-expanded='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.info {
+  padding: 0.25rem 1rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.info h3 {
+  margin: 1rem 0 0.25rem;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.info p {
+  margin: 0.5rem 0;
+}
+
+.info .formula {
+  font-weight: 600;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.info table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.info th,
+.info td {
+  padding: 0.3rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.info th {
+  text-align: left;
+  padding-left: 0;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Desktop: use the extra room for a wider column and a bigger card. */
+@media (min-width: 48rem) {
+  /* Fill the window: a wide column, with the card stretching to use the spare height. */
+  .app {
+    max-width: min(80rem, 94vw);
+    min-height: 100vh;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+  }
+  main,
+  .trainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card {
+    flex: 1;
+  }
+  header h1 {
+    font-size: 1.4rem;
+  }
+  /* With room to spare, wrap the tabs so none are hidden; phones scroll the row instead. */
+  .tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .card {
+    min-height: 22rem;
+  }
+  .prompt:not(.small),
+  .answer {
+    font-size: clamp(6rem, 10vw, 11rem);
+  }
+  .prompt.small {
+    font-size: 2rem;
+  }
+  .answer.verdict {
+    font-size: clamp(3.5rem, 5vw, 5rem);
+  }
+  .prompt.date:not(.small) {
+    font-size: clamp(4rem, 7vw, 7.5rem);
+  }
+  .steps {
+    font-size: 1.2rem;
+  }
+  .working,
+  .remember {
+    font-size: 1.25rem;
+  }
+  .all-days,
+  .mnemonic {
+    font-size: 1.1rem;
+  }
+  .keypad button,
+  .choices button {
+    padding: 1.1rem 0;
+    font-size: 1.4rem;
+  }
+  .hint {
+    font-size: 0.95rem;
+  }
+}
+
+/* Phone: the 9-column info table has to fit without scrolling. */
+@media (max-width: 30rem) {
+  .info table {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+  .info th,
+  .info td {
+    padding: 0.3rem 0.1rem;
+  }
+}
