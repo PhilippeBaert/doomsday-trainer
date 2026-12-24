@@ -1,3 +1,5 @@
+<img src="public/icon.png" alt="" width="72" align="right" />
+
 # Doomsday Trainer
 
 [![Test and publish image](https://github.com/PhilippeBaert/doomsday-trainer/actions/workflows/docker.yml/badge.svg)](https://github.com/PhilippeBaert/doomsday-trainer/actions/workflows/docker.yml)
@@ -58,25 +60,44 @@ A prebuilt image is published to the GitHub Container Registry on every push to 
 docker run -d --name doomsday-trainer -p 8080:80 ghcr.io/philippebaert/doomsday-trainer:latest
 ```
 
-Or with Compose:
+Then open `http://<host>:8080`.
+
+The image is built for `linux/amd64`. To build it yourself on another architecture, clone the repo and run `docker build -t doomsday-trainer .`.
+
+### Behind a reverse proxy
+
+[`docker-compose.yml`](docker-compose.yml) runs the app without publishing a port, on its own Docker network:
 
 ```yaml
 services:
   doomsday-trainer:
     image: ghcr.io/philippebaert/doomsday-trainer:latest
     container_name: doomsday-trainer
-    ports:
-      - '8080:80' # change the left number if 8080 is taken
     restart: unless-stopped
+    networks:
+      - doomsday-net
+    labels:
+      # Icon shown on the Unraid Docker page
+      net.unraid.docker.icon: https://raw.githubusercontent.com/PhilippeBaert/doomsday-trainer/main/public/icon.png
+
+networks:
+  doomsday-net:
+    name: doomsday-net
 ```
 
-Then open `http://<host>:8080`.
-
-The image is built for `linux/amd64`. To build it yourself on another architecture, clone the repo and run `docker compose up -d --build`.
+Connect your proxy container to `doomsday-net` and forward your hostname to `http://doomsday-trainer:80`.
 
 ### Unraid
 
-With the Compose Manager plugin: **Add New Stack**, name it `doomsday-trainer`, choose **Edit Stack → Compose File**, paste the Compose file above, save, and press **Compose Up**. **Update Stack** pulls a newer image later.
+With the Compose Manager plugin:
+
+1. **Add New Stack**, name it `doomsday-trainer`.
+2. **Edit Stack → Compose File**, paste the Compose file above, and save.
+3. Press **Compose Up**.
+4. Connect your proxy to the new network, for example from the Unraid terminal: `docker network connect doomsday-net <proxy-container-name>`.
+5. In the proxy, add a host that forwards to `http://doomsday-trainer`, port `80`.
+
+**Update Stack** pulls a newer image later.
 
 ## How the rule works
 
@@ -112,3 +133,7 @@ The calendar maths in every `logic.ts` is tested against JavaScript's own `Date`
 ## Built with
 
 React, TypeScript and Vite; served by nginx in the container.
+
+## License
+
+[MIT](LICENSE)

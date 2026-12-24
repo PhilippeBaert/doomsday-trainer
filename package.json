@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "description": "Practise the Doomsday rule: work out the day of the week of any date in your head",
+  "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
