@@ -89,15 +89,30 @@ Connect your proxy container to `doomsday-net` and forward your hostname to `htt
 
 ### Unraid
 
-With the Compose Manager plugin:
+The simplest way is an ordinary Unraid container. Unraid then checks for new versions itself and shows **update ready** on the Docker page.
 
-1. **Add New Stack**, name it `doomsday-trainer`.
-2. **Edit Stack → Compose File**, paste the Compose file above, and save.
-3. Press **Compose Up**.
-4. Connect your proxy to the new network, for example from the Unraid terminal: `docker network connect doomsday-net <proxy-container-name>`.
-5. In the proxy, add a host that forwards to `http://doomsday-trainer`, port `80`.
+**Docker → Add Container**, and fill in:
 
-**Update Stack** pulls a newer image later.
+| Field        | Value                                                                                   |
+| ------------ | --------------------------------------------------------------------------------------- |
+| Name         | `doomsday-trainer`                                                                      |
+| Repository   | `ghcr.io/philippebaert/doomsday-trainer:latest`                                         |
+| Icon URL     | `https://raw.githubusercontent.com/PhilippeBaert/doomsday-trainer/main/public/icon.png` |
+| WebUI        | The address you open the app on, e.g. `http://[IP]:[PORT:80]`                           |
+| Network Type | `Bridge`, or your reverse proxy's custom network                                        |
+
+Then, depending on how you reach it:
+
+- **Directly:** _Add another Path, Port, Variable…_ → **Port**, container port `80`, host port of your choice (e.g. `8080`). Open `http://<unraid-ip>:8080`.
+- **Behind a reverse proxy:** add no port. Put the container on a custom network that the proxy is also on, and forward your hostname to `http://doomsday-trainer`, port `80`.
+
+The app needs no paths and no variables. Press **Apply**.
+
+To update: **Docker → Check for Updates**, then **apply update** next to the container.
+
+#### With Compose Manager instead
+
+**Add New Stack**, paste the Compose file above under **Edit Stack → Compose File**, and press **Compose Up**. Unraid does not check compose stacks for updates; press **Update Stack** to pull a newer image.
 
 ## How the rule works
 
